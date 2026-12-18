@@ -10,7 +10,12 @@ function addUtilityNav() {
     .moive-user-panel.open{display:block}.moive-user-panel h2{font-size:16px;font-weight:500;margin-bottom:14px}
     .moive-panel-item{padding:12px 0;border-top:1px solid #edf0f6;font-size:13px}
     .moive-login-form{display:grid;gap:10px}.moive-login-form input{height:42px;border:1px solid #dfe1ea;border-radius:8px;padding:0 12px}.moive-login-form button{height:42px;border:0;border-radius:999px;background:#666b91;color:#fff}
-    @media(max-width:768px){.moive-utility-nav{right:18px;top:18px}.moive-utility-nav button{min-height:36px;padding:0 9px;font-size:11px}.moive-user-panel{right:18px;top:64px}}
+    @media(max-width:768px){
+      .moive-home-link{left:82px;top:18px;font-size:15px}
+      .moive-utility-nav{right:12px;top:18px;height:36px;align-items:center;gap:8px}
+      .moive-utility-nav button,.moive-utility-nav a{height:36px;display:flex;align-items:center;font-size:11px;line-height:36px;white-space:nowrap}
+      .moive-user-panel{right:12px;top:62px}
+    }
   `;
   document.head.appendChild(style);
 
