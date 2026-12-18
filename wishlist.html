@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOIVE | 찜목록</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;font-family:"Helvetica Neue",Arial,sans-serif;color:#666b91;background:linear-gradient(145deg,#f9fbff,#edf3ff 50%,#fff4fa)}
+    .back{position:absolute;left:28px;top:28px;width:44px;height:44px;border:1px solid #ccd0df;border-radius:50%;background:#fff;color:#666b91;text-align:center;line-height:42px;text-decoration:none}
+    .home-button{position:absolute;left:88px;top:28px;color:#666b91;font-family:Georgia,serif;font-size:17px;letter-spacing:.12em;text-decoration:none}
+    main{width:min(1120px,calc(100vw - 56px));margin:0 auto;padding:110px 0 80px}
+    h1{font-family:Georgia,serif;font-size:34px;font-weight:400;margin-bottom:28px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .item{display:block;border:1px solid #dfe1ea;border-radius:10px;background:#ffffff93;padding:22px;color:inherit;text-decoration:none;box-shadow:0 14px 36px rgba(145,151,194,.1)}
+    .item-name{font-size:16px;font-weight:400}
+    .empty{padding:30px 0;color:#9a9cb1}
+    .item{position:relative}
+    .item img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:14px}
+    .remove-button{position:absolute;right:18px;top:18px;border:0;background:transparent;color:#999bb0;font-size:18px;cursor:pointer}
+    @media(max-width:768px){main{width:calc(100vw - 36px)}.grid{grid-template-columns:1fr}.back{left:18px;top:18px}}
+  </style>
+</head>
+<body>
+  <a class="back" id="back-link" href="index.html" aria-label="이전 페이지로 돌아가기">←</a>
+  <a class="home-button" href="index.html" aria-label="MOIVE 홈">MOIVE</a>
+  <main>
+    <h1>찜목록</h1>
+    <div class="grid" id="wishlist-grid"></div>
+  </main>
+  <script>
+    document.getElementById("back-link").addEventListener("click", event => {
+      const returnUrl = sessionStorage.getItem("moive-return-url");
+      if (returnUrl) {
+        event.preventDefault();
+        location.href = returnUrl;
+      }
+    });
+    const items = JSON.parse(localStorage.getItem("moive-wishlist") || "[]");
+    const grid = document.getElementById("wishlist-grid");
+    function render() {
+      grid.innerHTML = items.length
+        ? items.map((name, index) =>
+            '<article class="item">' +
+            '<button class="remove-button" type="button" data-index="' + index + '" aria-label="' + name + ' 찜 취소">×</button>' +
+            '<a href="product.html?name=' + encodeURIComponent(name) + '" style="color:inherit;text-decoration:none">' +
+            '<img src="' + (name.includes("틴트") || name.includes("립스틱") || name.includes("글로스") || name.includes("립펜슬") ? "MOIVE.LIP.png" : name.match(/아이|섀도우|아이라이너|마스카라|브로우/) ? "MOIVE.EYE.png" : "MOIVE.FACE.png") + '" alt="' + name + '">' +
+            '<h2 class="item-name">' + name + '</h2></a>' +
+            '</article>'
+          ).join("")
+        : '<p class="empty">찜한 제품이 없습니다.</p>';
+
+      grid.querySelectorAll(".remove-button").forEach(button => {
+        button.addEventListener("click", () => {
+          items.splice(Number(button.dataset.index), 1);
+          localStorage.setItem("moive-wishlist", JSON.stringify(items));
+          render();
+        });
+      });
+    }
+    render();
+  </script>
+</body>
+</html>

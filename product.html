@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOIVE | 상품 상세</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #666b91;
+      background: linear-gradient(145deg, #f9fbff, #edf3ff 50%, #fff4fa);
+    }
+    .back {
+      position: fixed; left: 28px; top: 28px; z-index: 20;
+      width: 44px; height: 44px; border: 1px solid #ccd0df;
+      border-radius: 50%; background: #fff; color: #666b91;
+      text-align: center; line-height: 42px; text-decoration: none;
+    }
+    .home-button {
+      position: absolute; left: 88px; top: 28px; z-index: 30;
+      color: #666b91; font-family: Georgia, serif; font-size: 17px;
+      letter-spacing: .12em; text-decoration: none;
+    }
+    .detail {
+      width: min(1120px, calc(100vw - 56px));
+      margin: 0 auto; min-height: 100vh;
+      display: grid; grid-template-columns: 1.08fr 0.92fr;
+      align-items: start; gap: 64px; padding: 90px 0;
+    }
+    .product-image {
+      width: 100%; height: min(650px, 70vh); object-fit: cover;
+      border-radius: 12px; box-shadow: 0 18px 45px rgba(145,151,194,.16);
+    }
+    .info { max-width: 430px; }
+    .category { color: #aaaebe; font-size: 12px; letter-spacing: .18em; margin-bottom: 14px; }
+    h1 { font-family: Georgia, serif; font-size: 34px; font-weight: 400; margin-bottom: 12px; }
+    .price { font-size: 21px; margin-bottom: 34px; }
+    .option-group { margin-bottom: 24px; }
+    .option-label { display: block; font-size: 13px; margin-bottom: 10px; }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .option {
+      border: 1px solid #dfe1ea; border-radius: 999px;
+      background: rgba(255,255,255,.72); color: #666b91;
+      padding: 9px 14px; cursor: pointer; font-size: 12px;
+    }
+    .option.selected { background: #666b91; border-color: #666b91; color: #fff; }
+    .quantity { display: inline-flex; align-items: center; border: 1px solid #dfe1ea; border-radius: 999px; background: #fff; }
+    .quantity button { width: 38px; height: 38px; border: 0; background: transparent; color: #666b91; cursor: pointer; font-size: 18px; }
+    .quantity span { min-width: 38px; text-align: center; font-size: 13px; }
+    .purchase {
+      width: 100%; height: 52px; margin-top: 0;
+      border: 0; border-radius: 999px; background: #666b91;
+      color: #fff; font-size: 14px; letter-spacing: .08em; cursor: pointer;
+    }
+    .purchase:hover { background: #565b80; }
+    .utility-nav {
+      position: absolute;
+      right: 28px;
+      top: 28px;
+      z-index: 30;
+      display: flex;
+      gap: 18px;
+    }
+    .utility-button {
+      border: 0;
+      background: transparent;
+      color: #666b91;
+      padding: 0;
+      font-size: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+    }
+    .quantity-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .wish-button {
+      width: 52px;
+      height: 52px;
+      margin: 0;
+      border: 1px solid #dfe1ea;
+      border-radius: 50%;
+      background: #fff;
+      color: #666b91;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .wish-button.selected { background: #666b91; color: #fff; border-color: #666b91; }
+    .panel {
+      position: absolute;
+      right: 28px;
+      top: 78px;
+      z-index: 40;
+      width: min(340px, calc(100vw - 56px));
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      display: none;
+      border: 1px solid rgba(102,107,145,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 18px 45px rgba(145,151,194,.18);
+      padding: 18px;
+    }
+    .panel.open { display: block; }
+    .panel h2 { font-size: 16px; font-weight: 500; margin-bottom: 14px; }
+    .panel-item { padding: 12px 0; border-top: 1px solid #edf0f6; font-size: 13px; }
+    .login-form { display: grid; gap: 10px; }
+    .login-form input {
+      height: 42px; border: 1px solid #dfe1ea; border-radius: 8px;
+      padding: 0 12px; color: #666b91; background: #fff;
+    }
+    .login-form button {
+      height: 42px; border: 0; border-radius: 999px; background: #666b91; color: #fff;
+    }
+    @media (max-width: 768px) {
+      .detail { grid-template-columns: 1fr; gap: 28px; padding: 82px 0 50px; }
+      .product-image { height: 420px; }
+      .back { left: 18px; top: 18px; }
+      .info { max-width: none; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" id="back-link" href="index.html" aria-label="이전 페이지로 돌아가기">←</a>
+  <a class="home-button" href="index.html" aria-label="MOIVE 홈">MOIVE</a>
+  <nav class="utility-nav" aria-label="사용자 메뉴">
+    <a class="utility-button" id="wishlist-link" href="wishlist.html">찜목록 <span id="wishlist-count">0</span></a>
+    <a class="utility-button" id="cart-link" href="cart.html">장바구니 <span id="cart-count">0</span></a>
+    <button class="utility-button" type="button" data-panel="login-panel" id="login-button">로그인</button>
+  </nav>
+  <aside class="panel" id="login-panel">
+    <h2>로그인</h2>
+    <form class="login-form" id="login-form">
+      <input type="email" placeholder="이메일" required>
+      <input type="password" placeholder="비밀번호" required>
+      <button type="submit">로그인</button>
+    </form>
+  </aside>
+  <main class="detail">
+    <img class="product-image" id="product-image" src="MOIVE.FACE.png" alt="">
+    <section class="info">
+      <p class="category" id="category">MOIVE PRODUCT</p>
+      <h1 id="product-name">MOIVE 제품</h1>
+      <p class="price" id="product-price">가격</p>
+      <div class="option-group">
+        <span class="option-label">옵션 선택</span>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="option-group">
+        <span class="option-label">수량</span>
+        <div class="quantity-row">
+          <div class="quantity">
+            <button id="minus" type="button" aria-label="수량 감소">−</button>
+            <span id="quantity">1</span>
+            <button id="plus" type="button" aria-label="수량 증가">+</button>
+          </div>
+          <button class="wish-button" id="wish-button" type="button" aria-label="찜하기">♡</button>
+        </div>
+      </div>
+      <button class="purchase" id="purchase" type="button">장바구니 담기</button>
+    </section>
+  </main>
+  <script>
+    const catalog = {
+      "모이브 듀 베일 쿠션": { price: "38,000원", category: "FACE / 쿠션", image: "MOIVE.FACE.png", options: ["17호 아이보리", "21호 베이지", "23호 내추럴"] },
+      "모이브 소프트 스킨 쿠션": { price: "34,000원", category: "FACE / 쿠션", image: "MOIVE.FACE.png", options: ["17호 아이보리", "21호 베이지", "23호 내추럴"] },
+      "모이브 무드 글로우 쿠션": { price: "36,000원", category: "FACE / 쿠션", image: "MOIVE.FACE.png", options: ["17호 아이보리", "21호 베이지", "23호 내추럴"] },
+      "모이브 톤 밸런스 컨실러": { price: "24,000원", category: "FACE / 컨실러", image: "MOIVE.FACE.png", options: ["라이트", "미디엄"] },
+      "모이브 소프트 터치 컨실러": { price: "22,000원", category: "FACE / 컨실러", image: "MOIVE.FACE.png", options: ["라이트", "미디엄", "딥"] },
+      "모이브 브라이트 컨실러": { price: "26,000원", category: "FACE / 컨실러", image: "MOIVE.FACE.png", options: ["라이트", "미디엄"] },
+      "모이브 피치 블룸 블러셔": { price: "28,000원", category: "FACE / 블러셔", image: "MOIVE.FACE.png", options: ["피치 블룸", "로즈 필"] },
+      "모이브 로지 필 블러셔": { price: "30,000원", category: "FACE / 블러셔", image: "MOIVE.FACE.png", options: ["로지 필", "소프트 로즈"] },
+      "모이브 라이트 모브 블러셔": { price: "29,000원", category: "FACE / 블러셔", image: "MOIVE.FACE.png", options: ["라이트 모브", "쿨 모브"] },
+      "모이브 내추럴 쉐이드 컨투어": { price: "32,000원", category: "FACE / 컨투어링", image: "MOIVE.FACE.png", options: ["내추럴 브라운", "웜 브라운"] },
+      "모이브 소프트 스컬프터": { price: "31,000원", category: "FACE / 컨투어링", image: "MOIVE.FACE.png", options: ["내추럴 브라운", "딥 브라운"] },
+      "모이브 라이트 앤 쉐이드": { price: "35,000원", category: "FACE / 컨투어링", image: "MOIVE.FACE.png", options: ["라이트 톤", "딥 톤"] },
+      "모이브 플로우 틴트": { price: "18,000원", category: "LIP / 틴트", image: "MOIVE.LIP.png", options: ["피치 코랄", "로즈 핑크", "레드"] },
+      "모이브 벨벳 틴트": { price: "20,000원", category: "LIP / 틴트", image: "MOIVE.LIP.png", options: ["소프트 레드", "뮤트 로즈", "피치 브라운"] },
+      "모이브 로즈 틴트": { price: "19,000원", category: "LIP / 틴트", image: "MOIVE.LIP.png", options: ["로즈 핑크", "코랄 로즈", "체리"] },
+      "모이브 누드 립스틱": { price: "24,000원", category: "LIP / 립스틱", image: "MOIVE.LIP.png", options: ["누드 베이지", "피치 누드"] },
+      "모이브 모브 립스틱": { price: "26,000원", category: "LIP / 립스틱", image: "MOIVE.LIP.png", options: ["라이트 모브", "딥 모브"] },
+      "모이브 레드 립스틱": { price: "25,000원", category: "LIP / 립스틱", image: "MOIVE.LIP.png", options: ["트루 레드", "체리 레드"] },
+      "모이브 글로우 글로스": { price: "17,000원", category: "LIP / 글로스", image: "MOIVE.LIP.png", options: ["투명", "샴페인"] },
+      "모이브 코랄 글로스": { price: "18,500원", category: "LIP / 글로스", image: "MOIVE.LIP.png", options: ["코랄", "피치 코랄"] },
+      "모이브 쿨 글로스": { price: "18,000원", category: "LIP / 글로스", image: "MOIVE.LIP.png", options: ["쿨 피치", "핑크 빛"] },
+      "모이브 슬림 립펜슬": { price: "16,000원", category: "LIP / 립펜슬", image: "MOIVE.LIP.png", options: ["누드 베이지", "핑크 베이지"] },
+      "모이브 로즈 립펜슬": { price: "17,000원", category: "LIP / 립펜슬", image: "MOIVE.LIP.png", options: ["로즈", "뮤트 로즈"] },
+      "모이브 레드 립펜슬": { price: "16,500원", category: "LIP / 립펜슬", image: "MOIVE.LIP.png", options: ["레드", "딥 레드"] },
+      "모이브 무드 아이 팔레트": { price: "34,000원", category: "EYE / 섀도우", image: "MOIVE.EYE.png", options: ["뉴트럴 8컬러", "로즈 8컬러"] },
+      "모이브 로즈 아이 팔레트": { price: "36,000원", category: "EYE / 섀도우", image: "MOIVE.EYE.png", options: ["소프트 로즈", "딥 로즈"] },
+      "모이브 쿨 모브 팔레트": { price: "37,000원", category: "EYE / 섀도우", image: "MOIVE.EYE.png", options: ["라이트 모브", "쿨 모브"] },
+      "모이브 슬림 아이라이너": { price: "16,000원", category: "EYE / 아이라이너", image: "MOIVE.EYE.png", options: ["딥 브라운", "블랙"] },
+      "모이브 롱래스팅 라이너": { price: "18,000원", category: "EYE / 아이라이너", image: "MOIVE.EYE.png", options: ["블랙", "다크 브라운"] },
+      "모이브 젤 아이라이너": { price: "19,000원", category: "EYE / 아이라이너", image: "MOIVE.EYE.png", options: ["브라운 블랙", "블랙"] },
+      "모이브 볼류밍 마스카라": { price: "22,000원", category: "EYE / 마스카라", image: "MOIVE.EYE.png", options: ["딥 블랙", "브라운 블랙"] },
+      "모이브 롱래쉬 마스카라": { price: "23,000원", category: "EYE / 마스카라", image: "MOIVE.EYE.png", options: ["블랙", "브라운"] },
+      "모이브 컬링 마스카라": { price: "24,000원", category: "EYE / 마스카라", image: "MOIVE.EYE.png", options: ["워터프루프 블랙", "워터프루프 브라운"] },
+      "모이브 슬림 아이브로우": { price: "15,000원", category: "EYE / 아이브로우", image: "MOIVE.EYE.png", options: ["애쉬 브라운", "내추럴 브라운"] },
+      "모이브 소프트 브로우": { price: "17,000원", category: "EYE / 아이브로우", image: "MOIVE.EYE.png", options: ["내추럴 브라운", "딥 브라운"] },
+      "모이브 브로우 픽서": { price: "14,000원", category: "EYE / 아이브로우", image: "MOIVE.EYE.png", options: ["투명", "브라운 틴트"] }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const name = params.get("name");
+    const product = catalog[name];
+    if (product) {
+      document.title = "MOIVE | " + name;
+      document.getElementById("product-name").textContent = name;
+      document.getElementById("product-price").textContent = product.price;
+      document.getElementById("category").textContent = product.category;
+      document.getElementById("product-image").src = product.image;
+      document.getElementById("product-image").alt = name;
+
+      const backMap = { "FACE": "face.html", "LIP": "lip.html", "EYE": "eye.html" };
+      const backTarget = product.category.split(" / ")[0];
+      document.getElementById("back-link").href = backMap[backTarget] || "index.html";
+
+      const options = document.getElementById("options");
+      product.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option" + (index === 0 ? " selected" : "");
+        button.textContent = option;
+        button.addEventListener("click", () => {
+          options.querySelectorAll(".option").forEach(item => item.classList.remove("selected"));
+          button.classList.add("selected");
+        });
+        options.appendChild(button);
+      });
+    }
+
+    let quantity = 1;
+    const quantityText = document.getElementById("quantity");
+    document.getElementById("minus").addEventListener("click", () => {
+      quantity = Math.max(1, quantity - 1);
+      quantityText.textContent = quantity;
+    });
+    document.getElementById("plus").addEventListener("click", () => {
+      quantity += 1;
+      quantityText.textContent = quantity;
+    });
+    document.getElementById("purchase").addEventListener("click", () => {
+      const selected = document.querySelector(".option.selected");
+      const itemName = name || "MOIVE 제품";
+      const cart = JSON.parse(localStorage.getItem("moive-cart") || "[]");
+      cart.push({
+        name: itemName,
+        option: selected ? selected.textContent : "기본",
+        quantity
+      });
+      localStorage.setItem("moive-cart", JSON.stringify(cart));
+      updateUtilityCounts();
+
+      sessionStorage.setItem("moive-return-url", location.href);
+
+      ["wishlist-link", "cart-link"].forEach(id => {
+        document.getElementById(id).addEventListener("click", () => {
+          sessionStorage.setItem("moive-return-url", location.href);
+        });
+      });
+      document.getElementById("purchase").textContent =
+        (selected ? selected.textContent : "옵션") + " · " + quantity + "개 담기 완료";
+    });
+
+    const getWishlist = () => JSON.parse(localStorage.getItem("moive-wishlist") || "[]");
+    const getCart = () => JSON.parse(localStorage.getItem("moive-cart") || "[]");
+
+    function updateUtilityCounts() {
+      document.getElementById("wishlist-count").textContent = getWishlist().length;
+      document.getElementById("cart-count").textContent = getCart().reduce((sum, item) => sum + item.quantity, 0);
+
+    }
+
+    const wishButton = document.getElementById("wish-button");
+    function syncWishButton() {
+      const selected = getWishlist().includes(name);
+      wishButton.classList.toggle("selected", selected);
+      wishButton.textContent = selected ? "♥" : "♡";
+    }
+    if (name) {
+      syncWishButton();
+      wishButton.addEventListener("click", () => {
+        let wishlist = getWishlist();
+        if (wishlist.includes(name)) {
+          wishlist = wishlist.filter(item => item !== name);
+        } else {
+          wishlist.push(name);
+        }
+        localStorage.setItem("moive-wishlist", JSON.stringify(wishlist));
+        syncWishButton();
+        updateUtilityCounts();
+      });
+    }
+
+    document.querySelectorAll("[data-panel]").forEach(button => {
+      button.addEventListener("click", () => {
+        const panel = document.getElementById(button.dataset.panel);
+        document.querySelectorAll(".panel").forEach(item => {
+          if (item !== panel) item.classList.remove("open");
+        });
+        panel.classList.toggle("open");
+      });
+    });
+
+    document.getElementById("login-form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("login-button").textContent = "로그인됨";
+      document.getElementById("login-panel").classList.remove("open");
+    });
+
+    updateUtilityCounts();
+
+    sessionStorage.setItem("moive-return-url", location.href);
+  </script>
+</body>
+</html>

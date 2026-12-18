@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOIVE | 아이라이너</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:"Helvetica Neue",Arial,sans-serif;color:#666b91;background:linear-gradient(145deg,#f9fbff,#edf3ff 50%,#fff4fa)}
+.back{position:fixed;left:28px;top:28px;width:44px;height:44px;border:1px solid #ccd0df;border-radius:50%;background:#fff;color:#666b91;text-align:center;line-height:42px;text-decoration:none}
+.main-nav,.sub-nav{position:absolute;left:50%;z-index:10;display:flex;transform:translateX(-50%);white-space:nowrap}
+.main-nav{top:34px;gap:28px}.sub-nav{top:82px;gap:10px}
+.main-nav a,.sub-nav a{text-decoration:none}
+.main-nav a{color:#a0a3ba;font-family:Georgia,serif;font-size:17px}.main-nav .active{color:#4f547e;font-weight:700}
+.sub-nav a{padding:8px 15px;border:1px solid #dfe1ea;border-radius:999px;background:#ffffffad;color:#858aa6;font-size:12px}.sub-nav .active{background:#fff;color:#666b91;font-weight:700}
+.grid{width:min(1120px,calc(100vw - 56px));margin:150px auto 90px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{display:block;color:inherit;text-decoration:none;overflow:hidden;border:1px solid #dfe1ea;border-radius:10px;background:#ffffff93;box-shadow:0 14px 36px #9197c21a}
+.card img{display:block;width:100%;height:300px;object-fit:cover}
+.info{padding:22px}.name{margin-bottom:7px;font-size:16px;font-weight:400}.sub{color:#9a9cb1;font-size:12px}
+@media(max-width:768px){.grid{width:calc(100vw - 36px);margin-top:130px;grid-template-columns:1fr}.sub-nav{top:70px;max-width:calc(100% - 36px);overflow-x:auto}}
+</style></head><body><a class="back" href="eye.html">←</a><nav class="main-nav"><a href="face.html">Face</a><a href="lip.html">Lip</a><a href="eye.html" class="active">Eye</a></nav><nav class="sub-nav"><a href="eye-shadow.html">섀도우</a><a href="eye-eyeliner.html" class="active">아이라이너</a><a href="eye-mascara.html">마스카라</a><a href="eye-eyebrow.html">아이브로우</a></nav><main class="grid"><a class="card" href="product.html?name=%EB%AA%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%AC%EB%A6%BC%20%EC%95%84%EC%9D%B4%EB%9D%BC%EC%9D%B4%EB%84%88"><img src="MOIVE.EYE.png" alt="모이브 슬림 아이라이너"><div class="info"><h2 class="name">모이브 슬림 아이라이너</h2><p class="sub">16,000원</p></div></a><a class="card" href="product.html?name=%EB%AA%A8%EC%9D%B4%EB%B8%8C%20%EB%A1%B1%EB%9E%98%EC%8A%A4%ED%8C%85%20%EB%9D%BC%EC%9D%B4%EB%84%88"><img src="MOIVE.EYE.png" alt="모이브 롱래스팅 라이너"><div class="info"><h2 class="name">모이브 롱래스팅 라이너</h2><p class="sub">18,000원</p></div></a><a class="card" href="product.html?name=%EB%AA%A8%EC%9D%B4%EB%B8%8C%20%EC%A0%A4%20%EC%95%84%EC%9D%B4%EB%9D%BC%EC%9D%B4%EB%84%88"><img src="MOIVE.EYE.png" alt="모이브 젤 아이라이너"><div class="info"><h2 class="name">모이브 젤 아이라이너</h2><p class="sub">19,000원</p></div></a></main><script src="utilities.js"></script>
+</body></html>

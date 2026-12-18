@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOIVE | Mood in Every Shade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #666b91;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+
+      background:
+        radial-gradient(
+          ellipse at 12% 18%,
+          rgba(205, 225, 255, 0.75),
+          transparent 45%
+        ),
+        radial-gradient(
+          ellipse at 85% 35%,
+          rgba(255, 210, 230, 0.55),
+          transparent 48%
+        ),
+        radial-gradient(
+          ellipse at 65% 85%,
+          rgba(208, 238, 229, 0.35),
+          transparent 45%
+        ),
+        linear-gradient(
+          145deg,
+          #f9fbff 0%,
+          #edf3ff 35%,
+          #fff4fa 70%,
+          #f8fbff 100%
+        );
+    }
+
+    /* ????臾쇨껐 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background:
+        repeating-radial-gradient(
+          ellipse at 25% 30%,
+          transparent 0px,
+          transparent 45px,
+          rgba(255, 255, 255, 0.35) 47px,
+          transparent 50px,
+          transparent 90px
+        ),
+        repeating-radial-gradient(
+          ellipse at 80% 75%,
+          transparent 0px,
+          transparent 60px,
+          rgba(255, 255, 255, 0.25) 62px,
+          transparent 65px,
+          transparent 120px
+        );
+
+      opacity: 0.55;
+    }
+
+    /* ?덉씠?ㅼ? ?뚯슦??吏덇컧 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background:
+        radial-gradient(
+          circle at 20% 70%,
+          rgba(255, 255, 255, 0.9),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 90% 15%,
+          rgba(255, 255, 255, 0.8),
+          transparent 30%
+        ),
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.18) 0px,
+          rgba(255, 255, 255, 0.18) 1px,
+          transparent 2px,
+          transparent 14px
+        );
+
+      filter: blur(3px);
+      opacity: 0.65;
+    }
+
+    /* ?꾩껜 ?섏씠吏 */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 100px 45px 120px;
+    }
+
+    /* 釉뚮옖??濡쒓퀬 */
+    .brand {
+      text-align: center;
+      margin-bottom: 85px;
+    }
+
+    .logo {
+      font-size: clamp(64px, 10vw, 120px);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      color: #666b91;
+      line-height: 1.2;
+    }
+
+    .logo::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 1px;
+      margin: 12px auto 0;
+      background: #b1b4ca;
+    }
+
+    /* 釉뚮옖???щ줈嫄?*/
+    .slogan {
+      margin-top: 22px;
+      font-size: 15px;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
+      color: #9397b6;
+    }
+
+    .description {
+      margin-top: 8px;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: #9997aa;
+      line-height: 1.8;
+    }
+
+    /* ?ъ쭊 3???섎???諛곗튂 */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #edf0fb;
+      box-shadow: 0 15px 40px rgba(145, 151, 194, 0.12);
+      transition: transform 0.5s ease,
+                  box-shadow 0.5s ease;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    /* 留덉슦?ㅻ? ?щ━硫?遺?쒕읇寃??뺣? */
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 45px rgba(145, 151, 194, 0.2);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.035);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      transform: translate(-50%, -50%) translateY(12px);
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-shadow: 0 2px 18px rgba(78, 82, 112, 0.28);
+      opacity: 0;
+      transition: opacity 0.35s ease,
+                  transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover .gallery-label,
+    .gallery-item:focus-within .gallery-label {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(0);
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(102, 107, 145, 0);
+      transition: background 0.35s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover::after,
+    .gallery-item:focus-within::after {
+      background: rgba(102, 107, 145, 0.12);
+    }
+
+    /* ?섎떒 臾멸뎄 */
+    .footer {
+      text-align: center;
+      margin-top: 100px;
+      color: #a7a5bd;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+    }
+
+    /* 紐⑤컮???붾㈃ */
+    @media (max-width: 768px) {
+      .container {
+        padding: 75px 18px 80px;
+      }
+
+      .brand {
+        margin-bottom: 55px;
+      }
+
+      .logo {
+        font-size: clamp(48px, 11vw, 80px);
+      }
+
+      .slogan {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        padding-left: 0.2em;
+      }
+
+      .description {
+        font-size: 12px;
+      }
+
+      .gallery {
+        gap: 8px;
+      }
+
+      .gallery-item {
+        border-radius: 5px;
+      }
+
+      .footer {
+        margin-top: 70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- MOIVE 브랜드 영역 -->
+    <header class="brand">
+
+      <h1 class="logo">MOIVE</h1>
+
+      <p class="slogan">
+        MOOD IN EVERY SHADE.
+      </p>
+
+      <p class="description">
+        일상의 모든 순간, 나만의 무드를 입히다.
+      </p>
+
+    </header>
+
+    <!-- 화장품 이미지 3장 -->
+    <section class="gallery" aria-label="MOIVE 화장품 컬렉션">
+
+      <a class="gallery-item" href="face.html" aria-label="Face 컬렉션 보기">
+        <img
+          src="MOIVE.FACE.png"
+          alt="MOIVE 쿠션 제품"
+        >
+        <span class="gallery-label">Face</span>
+      </a>
+
+      <a class="gallery-item" href="lip.html" aria-label="Lip 컬렉션 보기">
+        <img
+          src="MOIVE.LIP.png"
+          alt="MOIVE 핑크 화장품"
+        >
+        <span class="gallery-label">Lip</span>
+      </a>
+
+      <a class="gallery-item" href="eye.html" aria-label="Eye 컬렉션 보기">
+        <img
+          src="MOIVE.EYE.png"
+          alt="MOIVE 아이섀도"
+        >
+        <span class="gallery-label">Eye</span>
+      </a>
+
+    </section>
+
+    <!-- ?섎떒 -->
+    <footer class="footer">
+      짤 MOIVE. FIND YOUR MOOD.
+    </footer>
+
+  </main>
+
+<script src="utilities.js"></script>
+</body>
+</html>
